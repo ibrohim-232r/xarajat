@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import OpRow from './OpRow.jsx'
+import Icon from './Icon.jsx'
 import { catLabel, list as tl, t } from '../i18n.js'
 import { PAL, catsFor, fmt, monName, report } from '../utils.js'
 
@@ -33,21 +34,21 @@ export default function Reports({ data }) {
   return (
     <>
       <div className="card mnav">
-        <button className="sm" onClick={() => shift(-1)}>◀</button>
+        <button className="sm ib" aria-label="−1" onClick={() => shift(-1)}><Icon name="left" size={18} /></button>
         <b>{monName(m)} {y}</b>
-        <button className="sm" disabled={isNow} onClick={() => shift(1)}>▶</button>
+        <button className="sm ib" aria-label="+1" disabled={isNow} onClick={() => shift(1)}><Icon name="right" size={18} /></button>
       </div>
       <div className="g4">
-        <div className="card"><span className="mut">{t('income')}</span><div className="big pos">+{fmt(r.inc)}</div></div>
-        <div className="card"><span className="mut">{t('expense')}</span><div className="big neg">−{fmt(r.exp)}</div></div>
-        <div className="card"><span className="mut">{t('net')}</span><div className={'big ' + (r.net >= 0 ? 'pos' : 'neg')}>{r.net >= 0 ? '+' : '−'}{fmt(Math.abs(r.net))}</div></div>
-        <div className="card"><span className="mut">{t('save_rate')}</span><div className="big">{rate}%</div></div>
+        <div className="card kpi in"><span className="mut">{t('income')}</span><div className="big pos">+{fmt(r.inc)}</div></div>
+        <div className="card kpi out"><span className="mut">{t('expense')}</span><div className="big neg">−{fmt(r.exp)}</div></div>
+        <div className="card kpi"><span className="mut">{t('net')}</span><div className={'big ' + (r.net >= 0 ? 'pos' : 'neg')}>{r.net >= 0 ? '+' : '−'}{fmt(Math.abs(r.net))}</div></div>
+        <div className="card kpi"><span className="mut">{t('save_rate')}</span><div className="big">{rate}%</div></div>
       </div>
       <div className="insight card">
         {r.list.length === 0 ? t('no_ops_month') : <>
-          📊 {t('avg_day')}: <b>{fmt(r.exp / dn)} {t('unit')}</b>.
+          {t('avg_day')}: <b>{fmt(r.exp / dn)} {t('unit')}</b>.
           {ch !== null && <> {t('vs_prev')} <b className={ch > 0 ? 'neg' : 'pos'}>{ch > 0 ? '+' : ''}{ch}%</b>.</>}
-          {proj > 0 && <> 📈 {t('forecast', { n: fmt(proj), u: t('unit') })}{bud > 0 && (proj > bud ? <b className="neg">{t('forecast_over', { n: fmt(proj - bud) })}</b> : <span className="pos">{t('forecast_ok')}</span>)}.</>}
+          {proj > 0 && <> {t('forecast', { n: fmt(proj), u: t('unit') })}{bud > 0 && (proj > bud ? <b className="neg">{t('forecast_over', { n: fmt(proj - bud) })}</b> : <span className="pos">{t('forecast_ok')}</span>)}.</>}
           {r.cats[0] && <> {t('top_cat')}: <b>{catLabel(r.cats[0].name)}</b> ({Math.round((r.cats[0].sum / r.exp) * 100)}%).</>}
         </>}
       </div>
@@ -70,10 +71,13 @@ export default function Reports({ data }) {
           <div className="hd"><h3>{t('categories')}</h3></div>
           {r.cats.length ? (
             <div className="donutw">
-              <svg viewBox="0 0 42 42" className="donut">
-                <circle cx="21" cy="21" r="15.9155" fill="none" stroke="var(--soft)" strokeWidth="6" />
-                {r.cats.map((c, i) => { const pc = (c.sum / r.exp) * 100, off = 25 - acc; acc += pc; return <circle key={c.name} cx="21" cy="21" r="15.9155" fill="none" stroke={PAL[i % PAL.length]} strokeWidth="6" strokeDasharray={`${pc} ${100 - pc}`} strokeDashoffset={off} /> })}
-              </svg>
+              <div className="donutc">
+                <svg viewBox="0 0 42 42" className="donut">
+                  <circle cx="21" cy="21" r="15.9155" fill="none" stroke="var(--soft)" strokeWidth="5" />
+                  {r.cats.map((c, i) => { const pc = (c.sum / r.exp) * 100, off = 25 - acc, gap = r.cats.length > 1 ? Math.min(1.4, pc / 2) : 0, len = Math.max(0.01, pc - gap); acc += pc; return <circle key={c.name} cx="21" cy="21" r="15.9155" fill="none" stroke={PAL[i % PAL.length]} strokeWidth="5" strokeDasharray={`${len} ${100 - len}`} strokeDashoffset={off} /> })}
+                </svg>
+                <div className="dc"><small>{t('expense')}</small><b>{fmt(r.exp)}</b><small>{t('unit')}</small></div>
+              </div>
               <div className="leg">
                 {r.cats.map((c, i) => <div key={c.name}><i style={{ background: PAL[i % PAL.length] }} /><span>{catLabel(c.name)}</span><b>{fmt(c.sum)}</b><em>{Math.round((c.sum / r.exp) * 100)}%</em></div>)}
               </div>

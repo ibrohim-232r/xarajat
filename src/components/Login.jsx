@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import LangSwitch from './LangSwitch.jsx'
 import { t } from '../i18n.js'
+import { Mark } from './Icon.jsx'
 
 export default function Login({ onLogin, notice, lang, onLang }) {
   const [l, setL] = useState('')
@@ -14,7 +15,8 @@ export default function Login({ onLogin, notice, lang, onLang }) {
   return (
     <div className="login"><div className="card" style={{ position: 'relative' }}>
       <div style={{ position: 'absolute', top: 14, right: 14 }}><LangSwitch lang={lang} onLang={onLang} /></div>
-      <h1 style={{ marginBottom: 6 }}>{t('app')}</h1>
+      <Mark size={52} />
+      <h1>{t('app')}</h1>
       <p className="mut">{t('login_sub')}</p>
       <label>{t('login')}</label><input value={l} onChange={e => setL(e.target.value)} autoComplete="username" />
       <label>{t('password')}</label><input type="password" value={p} onChange={e => setP(e.target.value)} onKeyDown={e => e.key === 'Enter' && submit()} autoComplete="current-password" />

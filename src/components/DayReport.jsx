@@ -2,6 +2,7 @@ import { useState } from 'react'
 import AddModal from './AddModal.jsx'
 import OpRow from './OpRow.jsx'
 import Toast from './Toast.jsx'
+import Icon from './Icon.jsx'
 import { catLabel, t } from '../i18n.js'
 import { catsFor, dstr, fmt, monName, sortTx, today, wdName, ymd } from '../utils.js'
 
@@ -49,9 +50,9 @@ export default function DayReport({ data, updData, day, setDay }) {
   return (
     <>
       <div className="card mnav">
-        <button className="sm" onClick={() => shift(-1)} aria-label="−1">◀</button>
+        <button className="sm ib" onClick={() => shift(-1)} aria-label="−1"><Icon name="left" size={18} /></button>
         <b>{wdName(dow)}, {d.getDate()} {monName(d.getMonth())} {d.getFullYear()}</b>
-        <button className="sm" disabled={isToday} onClick={() => shift(1)} aria-label="+1">▶</button>
+        <button className="sm ib" disabled={isToday} onClick={() => shift(1)} aria-label="+1"><Icon name="right" size={18} /></button>
       </div>
       <div className="card dwk">
         {wk.map((x, i) => (
@@ -63,14 +64,14 @@ export default function DayReport({ data, updData, day, setDay }) {
         ))}
       </div>
       <div className="g4">
-        <div className="card"><span className="mut">{t('income')}</span><div className="big pos">+{fmt(inc)}</div></div>
-        <div className="card"><span className="mut">{t('expense')}</span><div className="big neg">−{fmt(exp)}</div></div>
-        <div className="card"><span className="mut">{t('net')}</span><div className={'big ' + (net >= 0 ? 'pos' : 'neg')}>{net >= 0 ? '+' : '−'}{fmt(Math.abs(net))}</div></div>
-        <div className="card"><span className="mut">{t('d_ops')}</span><div className="big">{list.length}</div></div>
+        <div className="card kpi in"><span className="mut">{t('income')}</span><div className="big pos">+{fmt(inc)}</div></div>
+        <div className="card kpi out"><span className="mut">{t('expense')}</span><div className="big neg">−{fmt(exp)}</div></div>
+        <div className="card kpi"><span className="mut">{t('net')}</span><div className={'big ' + (net >= 0 ? 'pos' : 'neg')}>{net >= 0 ? '+' : '−'}{fmt(Math.abs(net))}</div></div>
+        <div className="card kpi"><span className="mut">{t('d_ops')}</span><div className="big">{list.length}</div></div>
       </div>
       <div className="insight card">
         {list.length === 0 ? t('d_none') : <>
-          📊 {ch !== null && <>{t('d_vs_prev')}: <b className={ch > 0 ? 'neg' : 'pos'}>{ch > 0 ? '+' : ''}{ch}%</b>. </>}
+          {ch !== null && <>{t('d_vs_prev')}: <b className={ch > 0 ? 'neg' : 'pos'}>{ch > 0 ? '+' : ''}{ch}%</b>. </>}
           {share !== null && <>{t('avg_day')}: <b>{fmt(avg)} {t('unit')}</b> · <b className={share > 100 ? 'neg' : 'pos'}>{share}%</b> {t('d_share')}.</>}
         </>}
       </div>

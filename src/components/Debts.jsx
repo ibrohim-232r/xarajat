@@ -1,6 +1,7 @@
 import { useContext, useState } from 'react'
 import Modal from './Modal.jsx'
 import Toast from './Toast.jsx'
+import Icon from './Icon.jsx'
 import { t } from '../i18n.js'
 import { RatesCtx, choices, debtBase, debtLeft, debtLeftUzs, debtPaid, fmtCur, fmtRate, rateOf } from '../rates.js'
 import { fmt, today } from '../utils.js'
@@ -36,7 +37,7 @@ function DebtModal({ initial: i, settings, onSave, onClose }) {
   return (
     <Modal onClose={onClose}>
       <h3>{i ? t('debt_edit') : t('debt_add')}</h3>
-      <div className="seg"><button className={dir === 'in' ? 'on' : ''} onClick={() => setDir('in')}>{t('debt_in')}</button><button className={dir === 'out' ? 'on' : ''} onClick={() => setDir('out')}>{t('debt_out')}</button></div>
+      <div className="seg tone"><button className={'in' + (dir === 'in' ? ' on' : '')} onClick={() => setDir('in')}>{t('debt_in')}</button><button className={'out' + (dir === 'out' ? ' on' : '')} onClick={() => setDir('out')}>{t('debt_out')}</button></div>
       <label>{t('who')}</label><input value={who} onChange={e => setWho(e.target.value)} maxLength={40} />
       <label>{t('debt_phone')}</label><input type="tel" value={phone} onChange={e => setPhone(e.target.value)} maxLength={20} placeholder="+998..." />
       <label>{t('amount')}</label>
@@ -51,14 +52,14 @@ function DebtModal({ initial: i, settings, onSave, onClose }) {
       <label>{t('note')}</label><input value={note} onChange={e => setNote(e.target.value)} maxLength={80} />
       {i && <>
         <h4 className="sec">{t('debt_pays', { n: money(left, cur) })}</h4>
-        {pays.map((p, k) => <div className="lrow" key={k}><span>{p.d}</span><div>{money(p.a, cur)} <button className="x" onClick={() => setPays(pays.filter((_, j) => j !== k))}>✕</button></div></div>)}
+        {pays.map((p, k) => <div className="lrow" key={k}><span>{p.d}</span><div>{money(p.a, cur)} <button className="x" aria-label="✕" onClick={() => setPays(pays.filter((_, j) => j !== k))}><Icon name="x" size={16} /></button></div></div>)}
         <div className="two" style={{ marginTop: 8 }}>
           <input type="number" inputMode="decimal" step="any" min="0" placeholder={t('debt_pay_ph')} value={pa} onChange={e => setPa(e.target.value)} style={{ marginTop: 0 }} />
           <button className="btn s" style={{ marginTop: 0 }} onClick={addPay}>{t('debt_pay_btn')}</button>
         </div>
         {dir === 'in' && left > 0 && <div className="two" style={{ marginTop: 8 }}>
           <button className="btn s" style={{ marginTop: 0 }} onClick={() => copy(remindText(who, money(left, cur), due))}>{t('debt_remind')}</button>
-          {phone && <a className="btn s" style={{ marginTop: 0, textAlign: 'center', textDecoration: 'none' }} href={`sms:${phone.replace(/\s/g, '')}?body=${encodeURIComponent(remindText(who, money(left, cur), due))}`}>💬 SMS</a>}
+          {phone && <a className="btn s" style={{ marginTop: 0, textAlign: 'center', textDecoration: 'none' }} href={`sms:${phone.replace(/\s/g, '')}?body=${encodeURIComponent(remindText(who, money(left, cur), due))}`}><Icon name="sms" size={18} /> SMS</a>}
         </div>}
       </>}
       <div className="err">{err}</div>
@@ -87,8 +88,8 @@ export default function Debts({ data, updData }) {
   return (
     <>
       <div className="g2" style={{ marginBottom: 14 }}>
-        <div className="card"><span className="mut">{t('debt_in')}</span><div className="big pos">{fmt(sum('in'))}</div></div>
-        <div className="card"><span className="mut">{t('debt_out')}</span><div className="big neg">{fmt(sum('out'))}</div></div>
+        <div className="card kpi in"><span className="mut">{t('debt_in')}</span><div className="big pos">{fmt(sum('in'))}</div></div>
+        <div className="card kpi out"><span className="mut">{t('debt_out')}</span><div className="big neg">{fmt(sum('out'))}</div></div>
       </div>
       <div className="card fitcard dcard">
         <div className="seg">
@@ -99,16 +100,16 @@ export default function Debts({ data, updData }) {
         <div className="scrollbox">
           {tab === 'people' ? (people.length ? people.map(o => (
             <div className="op" key={o.who}>
-              <div className="ic">{o.who[0].toUpperCase()}</div>
+              <div className="ic who">{o.who[0].toUpperCase()}</div>
               <div className="t"><b>{o.who}</b><span>{t('p_cnt', { n: o.n })}{o.inn ? ' · ' + t('p_in', { v: fmt(o.inn) }) : ''}{o.out ? ' · ' + t('p_out', { v: fmt(o.out) }) : ''}{o.due ? ' · ' + o.due : ''}</span></div>
               <strong className={o.net >= 0 ? 'pos' : 'neg'}>{o.net >= 0 ? '+' : '−'}{fmt(Math.abs(o.net))}</strong>
-              {o.net > 0 && <button className="sm" onClick={() => copy(remindText(o.who, fmt(o.net) + ' ' + t('unit'), o.due))}>📋</button>}
+              {o.net > 0 && <button className="sm ib" aria-label={t('debt_remind')} onClick={() => copy(remindText(o.who, fmt(o.net) + ' ' + t('unit'), o.due))}><Icon name="copy" size={17} /></button>}
             </div>
           )) : <div className="empty">{t('no_active_debts')}</div>) : list.length ? list.map(d => {
             const late = !d.paid && d.due && d.due < today(), ps = debtPaid(d), pc = Math.min(100, Math.round((ps / debtBase(d)) * 100))
             return (
               <div className="op click" key={d.id} onClick={() => setModal({ initial: d })}>
-                <div className="ic">{d.dir === 'in' ? '📥' : '📤'}</div>
+                <div className={'ic ' + (d.dir === 'in' ? 'in' : 'out')}><Icon name={d.dir === 'in' ? 'inArrow' : 'outArrow'} size={20} /></div>
                 <div className="t"><b>{d.who}</b><span className={late ? 'neg' : ''}>{d.dir === 'in' ? t('debt_in_s') : t('debt_out_s')}{d.due ? ' · ' + d.due : ''}{late ? ' · ' + t('overdue') : ''}</span>
                   {ps > 0 && !d.paid && <div className="mbar"><i style={{ width: pc + '%' }} /></div>}
                   {d.note && <span className="n">{d.note}</span>}</div>
@@ -116,8 +117,8 @@ export default function Debts({ data, updData }) {
                   <strong className={d.dir === 'in' ? 'pos' : 'neg'}>{d.cur ? fmtCur(d.paid ? d.orig : debtLeft(d), d.cur) : fmt(d.paid ? d.amount : debtLeft(d))}</strong>
                   {d.cur && !d.paid && <span className="dl mut" title={t('debt_live')}>≈ {fmt(debtLeftUzs(d, rates))} {t('unit')}</span>}
                 </div>
-                <button className="sm" onClick={e => { e.stopPropagation(); togglePaid(d) }}>{d.paid ? '↩' : '✓'}</button>
-                <button className="x" onClick={e => { e.stopPropagation(); del(d) }}>✕</button>
+                <button className="sm ib" aria-label={d.paid ? '↩' : '✓'} onClick={e => { e.stopPropagation(); togglePaid(d) }}><Icon name={d.paid ? 'undo' : 'check'} size={17} /></button>
+                <button className="x" aria-label="✕" onClick={e => { e.stopPropagation(); del(d) }}><Icon name="x" size={17} /></button>
               </div>
             )
           }) : <div className="empty">{tab === 'active' ? t('no_active_debts') : t('no_paid_debts')}</div>}

@@ -4,6 +4,7 @@ import { catLabel, t } from '../i18n.js'
 import { catsFor, fmt, monthKey } from '../utils.js'
 import { clearPin, hasPin, setPin } from '../pin.js'
 import { installApp, useInstall } from '../install.js'
+import Icon from './Icon.jsx'
 
 function RecModal({ settings, onSave, onClose }) {
   const [type, setType] = useState('out')
@@ -53,10 +54,10 @@ export default function Extras({ user, data, updData }) {
         <div className="hd" style={{ marginBottom: 4 }}><h3 className="h" style={{ margin: 0 }}>{t('rec_title')}</h3><button className="sm" onClick={() => setRm(true)}>+ {t('add')}</button></div>
         {data.rec.length ? data.rec.map(r => (
           <div className="op" key={r.id}>
-            <div className="ic">{catsFor(st, r.type)[r.cat] || '•'}</div>
+            <div className={'ic ' + r.type}>{catsFor(st, r.type)[r.cat] || '•'}</div>
             <div className="t"><b>{catLabel(r.cat)}</b><span>{t('rec_day', { d: r.day })}{r.note ? ' · ' + r.note : ''}</span></div>
-            <strong className={r.type === 'in' ? 'pos' : 'neg'}>{r.type === 'in' ? '+' : '−'}{fmt(r.amount)}</strong>
-            <button className="x" onClick={() => confirm(t('rec_del_q')) && updData(d => { d.rec = d.rec.filter(x => x.id !== r.id) })}>✕</button>
+            <strong className={r.type === 'in' ? 'pos' : 'xo'}>{r.type === 'in' ? '+' : '−'}{fmt(r.amount)}</strong>
+            <button className="x" aria-label="✕" onClick={() => confirm(t('rec_del_q')) && updData(d => { d.rec = d.rec.filter(x => x.id !== r.id) })}><Icon name="x" size={17} /></button>
           </div>
         )) : <p className="mut" style={{ marginTop: 8 }}>{t('rec_none')}</p>}
       </div>

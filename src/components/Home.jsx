@@ -2,6 +2,7 @@ import { useContext, useState } from 'react'
 import Modal from './Modal.jsx'
 import AddModal from './AddModal.jsx'
 import OpRow from './OpRow.jsx'
+import Icon from './Icon.jsx'
 import { t } from '../i18n.js'
 import { RatesCtx, flag, fmtRate } from '../rates.js'
 import { catsFor, fmt, monName, sortTx, stats, today, week, wdName } from '../utils.js'
@@ -22,10 +23,10 @@ export default function Home({ data, updData, go, openDay }) {
   return (
     <div className="home">
       <div className="card hero">
-        <div><small>{t('total_bal', { m: monName(s.m), y: s.y })}</small><b>{fmt(s.bal)} {t('unit')}</b></div>
+        <div className="hb"><small>{t('total_bal', { m: monName(s.m), y: s.y })}</small><b>{fmt(s.bal)}<span className="u">{t('unit')}</span></b></div>
         <div className="hs">
-          <div><small>▲ {t('incomes')}</small><strong>+{fmt(s.inc)}</strong></div>
-          <div><small>▼ {t('expenses')}</small><strong>−{fmt(s.exp)}</strong></div>
+          <div><small><i className="hi in"><Icon name="up" size={13} stroke={2.4} /></i>{t('incomes')}</small><strong>+{fmt(s.inc)}</strong></div>
+          <div><small><i className="hi out"><Icon name="down" size={13} stroke={2.4} /></i>{t('expenses')}</small><strong>−{fmt(s.exp)}</strong></div>
         </div>
         {strip.length > 0 && (
           <div className="rs" onClick={() => go('rates')}>
@@ -38,7 +39,7 @@ export default function Home({ data, updData, go, openDay }) {
       </div>
       <div className="g3 mid">
         <div className="card col">
-          <div className="hd"><h3>{t('expenses')}</h3><button className="link" onClick={() => openDay(today())}>{t('n_daily')} ›</button></div>
+          <div className="hd"><h3>{t('expenses')}</h3><button className="link" onClick={() => openDay(today())}>{t('n_daily')}<Icon name="right" size={15} /></button></div>
           <div className="chart clk">
             {w.map((x, i) => (
               <div key={x.k} className={x.now ? 'on' : ''} title={fmt(x.sum)} role="button" tabIndex={0} aria-label={t('n_daily') + ': ' + x.k} onClick={() => openDay(x.k)} onKeyDown={e => (e.key === 'Enter' || e.key === ' ') && openDay(x.k)}>
@@ -48,7 +49,7 @@ export default function Home({ data, updData, go, openDay }) {
           </div>
         </div>
         <div className="card col">
-          <div className="hd"><h3>{t('recent_ops')}</h3><button className="link" onClick={() => go('ops')}>{t('all')}</button></div>
+          <div className="hd"><h3>{t('recent_ops')}</h3><button className="link" onClick={() => go('ops')}>{t('all')}<Icon name="right" size={15} /></button></div>
           <div className="recent">{last.length ? last.map(x => <OpRow key={x.id} tx={x} cats={catsFor(data.settings, x.type)} />) : <div className="empty">{t('no_ops_yet')}</div>}</div>
           <button className="btn" onClick={() => setAdd('out')}>{t('add_op')}</button>
         </div>
@@ -72,10 +73,10 @@ export default function Home({ data, updData, go, openDay }) {
           </> : <p className="mut" style={{ marginTop: 6 }}>{t('no_limit')}</p>}
         </div>
         <div className="card qcard">
-          <h3 style={{ fontWeight: 500, fontSize: 17 }}>{t('quick_add')}</h3>
+          <h3>{t('quick_add')}</h3>
           <div className="qa">
-            <button className="btn in" onClick={() => setAdd('in')}>{t('plus_in')}</button>
-            <button className="btn out" onClick={() => setAdd('out')}>{t('minus_out')}</button>
+            <button className="btn in" onClick={() => setAdd('in')}><Icon name="plus" size={19} stroke={2.2} />{t('plus_in').replace(/^\+\s*/, '')}</button>
+            <button className="btn out" onClick={() => setAdd('out')}><Icon name="minus" size={19} stroke={2.2} />{t('minus_out').replace(/^[−-]\s*/, '')}</button>
           </div>
         </div>
       </div>

@@ -2,6 +2,7 @@ import { useContext, useState } from 'react'
 import { t } from '../i18n.js'
 import { RatesCtx, convert, curName, flag, fmtD, fmtRate } from '../rates.js'
 import { ago } from '../utils.js'
+import Icon from './Icon.jsx'
 
 const lab = c => (c === 'UZS' ? t('unit') : c)
 
@@ -42,7 +43,7 @@ export default function Rates({ data, updData, reload, loading }) {
           <strong>{fmtRate(x.v)}</strong>
           {x.d ? <span className={'dl ' + (x.d > 0 ? 'pos' : 'neg')}>{x.d > 0 ? '▲' : '▼'} {fmtRate(Math.abs(x.d))}</span> : null}
         </div>
-        <button className="x" title={t('r_star')} onClick={() => toggle(c)}>{fav.includes(c) ? '★' : '☆'}</button>
+        <button className={'x star' + (fav.includes(c) ? ' on' : '')} title={t('r_star')} aria-label={t('r_star')} aria-pressed={fav.includes(c)} onClick={() => toggle(c)}><Icon name="star" size={19} fill={fav.includes(c) ? 'currentColor' : 'none'} /></button>
       </div>
     )
   }
@@ -66,7 +67,7 @@ export default function Rates({ data, updData, reload, loading }) {
           </div>
         </div>
         <div className="convres">
-          <button className="sm" onClick={() => { setFrom(to); setTo(from) }} aria-label="⇄">⇄</button>
+          <button className="sm ib" onClick={() => { setFrom(to); setTo(from) }} aria-label="⇄"><Icon name="swap" size={18} /></button>
           <b>{fmtD(+amt || 0, 4)} {lab(from)} = {fmtD(res, to === 'UZS' ? 0 : 2)} {lab(to)}</b>
         </div>
       </div>
@@ -82,7 +83,7 @@ export default function Rates({ data, updData, reload, loading }) {
           {rates.src === 'cbu' ? t('r_src_cbu') : t('r_src_er')} · {t('r_date', { d: rates.date })}<br />
           {t('r_updated', { a: ago(rates.at) })} · {t('r_auto')}
         </div>
-        <button className="btn s" onClick={() => reload(true)} disabled={loading}>{loading ? '...' : '🔄 ' + t('r_refresh')}</button>
+        <button className="btn s" onClick={() => reload(true)} disabled={loading}>{loading ? '...' : <><Icon name="refresh" size={17} /> {t('r_refresh')}</>}</button>
       </div>
     </>
   )

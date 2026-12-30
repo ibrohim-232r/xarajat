@@ -47,12 +47,12 @@ export default function AddModal({ type: t0, initial, defDate, settings, tx = []
   return (
     <Modal onClose={onClose}>
       <h3>{i ? t('op_edit') : t('op_add')}</h3>
-      <div className="seg">
-        <button className={type === 'in' ? 'on' : ''} onClick={() => pick('in')}>{t('income')}</button>
-        <button className={type === 'out' ? 'on' : ''} onClick={() => pick('out')}>{t('expense')}</button>
+      <div className="seg tone">
+        <button className={'in' + (type === 'in' ? ' on' : '')} onClick={() => pick('in')}>{t('income')}</button>
+        <button className={'out' + (type === 'out' ? ' on' : '')} onClick={() => pick('out')}>{t('expense')}</button>
       </div>
       <label>{t('amount')}</label>
-      <div className="amt">
+      <div className="amt big-amt">
         <input type="text" inputMode={cur === 'UZS' ? 'numeric' : 'decimal'} placeholder="0  /  12000+35000" autoComplete="off" value={amount} onChange={e => setAmount(e.target.value)} onBlur={() => isExpr && a > 0 && setAmount(String(a))} />
         <select value={cur} onChange={e => setCur(e.target.value)} aria-label={t('currency')}>
           {choices(settings, rates, i && i.cur).map(c => <option key={c} value={c}>{c === 'UZS' ? t('unit') : c}</option>)}

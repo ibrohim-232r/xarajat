@@ -7,7 +7,7 @@ import { MONTHS_S } from '../i18n.js'
 import { catsFor, fmt, report, today } from '../utils.js'
 
 const EMOJI = ['', '😎', '🦁', '🐼', '🦊', '🚀', '💎', '🌟', '🔥', '🍀']
-const COLORS = ['#4f46e5', '#10b981', '#f59e0b', '#ef4444', '#06b6d4', '#a855f7', '#ec4899', '#1a1b1f']
+const COLORS = ['#4f46e5', '#2348c8', '#0f9d8a', '#10b981', '#f59e0b', '#ef4444', '#06b6d4', '#a855f7', '#ec4899', '#1a1b1f']
 
 export default function Profile({ user, data, lang, onLang, setUser, updData, replaceData, logout }) {
   const st = data.settings

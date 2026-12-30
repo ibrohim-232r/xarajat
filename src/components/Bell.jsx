@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { catLabel, t } from '../i18n.js'
 import { catSpent, monthKey, today } from '../utils.js'
+import Icon from './Icon.jsx'
 
 const getSeen = () => { try { return JSON.parse(localStorage.getItem('fin_nf_seen') || '[]') } catch { return [] } }
 const putSeen = a => { try { localStorage.setItem('fin_nf_seen', JSON.stringify(a.slice(-200))) } catch {} }
@@ -56,11 +57,11 @@ export default function Bell({ data, go }) {
 
   return (
     <div className="bellw" ref={box}>
-      <button className="eye" onClick={toggle} title={t('nf_title')} aria-label={t('nf_title')}>🔔{unread > 0 && <i className="dot">{unread}</i>}</button>
+      <button className="eye" onClick={toggle} title={t('nf_title')} aria-label={t('nf_title')}><Icon name="bell" size={19} />{unread > 0 && <i className="dot">{unread}</i>}</button>
       {open && (
         <div className="nfp">
           <b>{t('nf_title')}</b>
-          {items.length === 0 && <p className="mut">{t('nf_empty')}</p>}
+          {items.length === 0 && <p className="mut nfe"><Icon name="check" size={18} />{t('nf_empty')}</p>}
           {items.map(i => <button key={i.key} className={'nfi l' + i.lvl} onClick={() => { go(i.view); setOpen(false) }}>{i.text}</button>)}
         </div>
       )}
