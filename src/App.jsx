@@ -24,6 +24,9 @@ const NAV = [['home', '🏠', 'n_home', 'n_home_s'], ['ops', '📋', 'n_ops', 'n
 const lum = c => { const n = parseInt(c.slice(1), 16); return (((n >> 16) * 299) + (((n >> 8) & 255) * 587) + ((n & 255) * 114)) / 1000 }
 const sig = d => JSON.stringify([d.tx, d.debts, d.rec, d.goal, d.settings, d.announce])
 const S = x => JSON.stringify(x)
+// structuredClone нет в старых браузерах (Chrome/Android WebView до 98, iOS Safari до 15.4),
+// из-за этого на таких телефонах не сохранялась ни одна запись. Данные всегда JSON, так что копия через JSON надёжна.
+const clone = x => (typeof structuredClone === 'function' ? structuredClone(x) : JSON.parse(JSON.stringify(x)))
 
 // Разница между старым и новым состоянием -> отдельные запросы (добавить/изменить/удалить запись)
 function diffOps(a, b) {
@@ -97,7 +100,7 @@ export default function App() {
   }
   const run = op => { pending.current++; queue.current = queue.current.then(op).then(() => setErr('')).catch(onFail).finally(() => { pending.current-- }) }
   const updData = fn => {
-    const cur = dataRef.current, n = structuredClone(cur)
+    const cur = dataRef.current, n = clone(cur)
     fn(n)
     const ops = diffOps(cur, n)
     if (!ops.length) return
