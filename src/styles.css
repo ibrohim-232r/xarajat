@@ -63,9 +63,9 @@ label{display:block;font-size:13px;color:var(--mut);margin-top:12px}
 .seg{display:flex;gap:8px;margin:6px 0}
 .seg button{flex:1;padding:11px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer}
 .seg button.on{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
-.ov{position:fixed;top:0;right:0;bottom:0;left:0;inset:0;background:rgba(8,9,14,.55);backdrop-filter:blur(3px);display:grid;place-items:center;padding:16px;z-index:30;animation:fade .2s}
+.ov{position:fixed;top:0;right:0;bottom:0;left:0;inset:0;background:rgba(8,9,14,.55);backdrop-filter:blur(3px);display:grid;place-items:center;padding:16px;z-index:100;animation:fade .2s}
 @keyframes fade{from{opacity:0}}
-.md{background:var(--card);border-radius:24px;padding:24px;width:100%;max-width:430px;max-height:92vh;overflow:auto;animation:up .25s}
+.md{background:var(--card);border-radius:24px;padding:24px;width:100%;max-width:430px;max-height:92vh;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;animation:up .25s}
 .md h3{margin-bottom:6px}
 .login{max-width:400px;margin:12vh auto;padding:0 16px}.login .card{padding:32px}
 .err{color:var(--r);font-size:13px;margin-top:10px;min-height:18px}
@@ -243,7 +243,7 @@ input[type=date]{-webkit-appearance:none;appearance:none;display:block;min-heigh
 /* окна как «шторка» снизу */
 @media(max-width:560px){
   .ov{align-items:end;padding:0}
-  .md,.md.wide{max-width:100%;border-radius:28px 28px 0 0;padding:22px 18px calc(22px + env(safe-area-inset-bottom));max-height:90dvh;animation:sheet .28s cubic-bezier(.2,.8,.2,1)}
+  .md,.md.wide{max-width:100%;border-radius:28px 28px 0 0;padding:22px 18px calc(22px + env(safe-area-inset-bottom));max-height:90vh;max-height:90dvh;animation:sheet .28s cubic-bezier(.2,.8,.2,1)}
   .md:before{content:"";display:block;width:42px;height:4px;border-radius:4px;background:var(--bar);margin:-8px auto 16px}
 }
 
